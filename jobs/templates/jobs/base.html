@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}JobBoard{% endblock %}</title>
+
+    <script>
+        // Set the saved (or system) theme before the page paints, to avoid a flash
+        try {
+            const saved = localStorage.getItem("theme");
+            const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+        } catch (e) {}
+    </script>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <link rel="stylesheet" href="{% static 'jobs/app.css' %}">
+    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body class="min-h-screen">
+
+<header class="navbar sticky top-0 z-10 bg-base-100/80 shadow-sm backdrop-blur">
+    <div class="mx-auto flex w-full max-w-5xl items-center justify-between px-4">
+        <a href="{% url 'home' %}" class="text-xl font-extrabold tracking-tight">Job<span class="accent-text">Board</span></a>
+        <nav class="flex items-center gap-4">
+            <a href="{% url 'job_list' %}" class="link link-hover">Browse jobs</a>
+            <label class="flex cursor-pointer items-center gap-2" title="Dark mode">
+                <span>☀️</span>
+                <input id="theme-toggle" type="checkbox" class="toggle toggle-sm">
+                <span>🌙</span>
+            </label>
+        </nav>
+    </div>
+</header>
+
+<main class="mx-auto w-full max-w-5xl px-4 py-8">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="mx-auto w-full max-w-5xl px-4 py-10 text-center text-sm opacity-60">
+    Jobs are collected from public company job boards. Applications happen on the employer's site.
+</footer>
+
+<script src="{% static 'jobs/app.js' %}" defer></script>
+</body>
+</html>

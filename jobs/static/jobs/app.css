@@ -1,0 +1,63 @@
+/* Page background follows the daisyUI theme */
+body { background: var(--color-base-200); }
+
+/* Brand colour for the clean fintech look (light and dark) */
+[data-theme="light"] {
+    --color-primary: oklch(46% 0.17 258);
+    --color-primary-content: oklch(98% 0 0);
+}
+[data-theme="dark"] {
+    --color-primary: oklch(72% 0.15 258);
+    --color-primary-content: oklch(18% 0.04 258);
+}
+
+.accent-text {
+    color: var(--color-primary);
+    display: inline-block;
+    transition: opacity 0.3s ease;
+}
+
+/* Animated hero background: soft colour blobs that drift slowly */
+.hero-bg {
+    background-image:
+            radial-gradient(circle at 15% 20%, color-mix(in oklab, var(--color-primary) 22%, transparent), transparent 45%),
+            radial-gradient(circle at 85% 30%, oklch(72% 0.17 160 / 0.22), transparent 45%),
+            radial-gradient(circle at 50% 100%, oklch(65% 0.2 295 / 0.18), transparent 50%);
+    background-size: 160% 160%;
+    animation: drift 16s ease-in-out infinite;
+}
+@keyframes drift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Fade and slide up when scrolled into view */
+.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Company letter badge on job cards */
+.avatar-letter {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.6rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    background: color-mix(in oklab, var(--color-primary) 14%, transparent);
+}
+
+/* HTMX: dim the results while new ones load */
+#results { transition: opacity 0.2s ease; }
+#results.htmx-request { opacity: 0.5; }
+
+/* Respect people who turn animations off in their system settings */
+@media (prefers-reduced-motion: reduce) {
+    .hero-bg { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    #results { transition: none; }
+}

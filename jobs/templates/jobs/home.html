@@ -1,0 +1,93 @@
+{% extends "jobs/base.html" %}
+
+{% block title %}JobBoard · Finance &amp; IT jobs in one place{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero-bg rounded-3xl px-6 py-14 text-center md:py-20">
+    <h1 class="text-4xl font-extrabold tracking-tight md:text-6xl">
+        Find your next<br>
+        <span class="accent-text" data-words="Finance,IT,Fintech,Data">Finance</span> role
+    </h1>
+    <p class="mx-auto mt-4 max-w-xl text-lg opacity-70">
+        Open positions from top companies, collected in one place and updated regularly.
+    </p>
+
+    <form action="{% url 'job_list' %}" method="get"
+          class="mx-auto mt-8 flex max-w-3xl flex-col gap-2 rounded-2xl bg-base-100 p-3 shadow-lg md:flex-row">
+        <input name="q" class="input flex-1" placeholder="Job title or company">
+        <input name="location" class="input flex-1" placeholder="City or country">
+        <button class="btn btn-primary">Search</button>
+    </form>
+
+    <div class="mt-4 flex flex-wrap justify-center gap-2">
+        <a href="{% url 'job_list' %}?category=finance" class="btn btn-sm btn-outline">💼 Finance</a>
+        <a href="{% url 'job_list' %}?category=it" class="btn btn-sm btn-outline">💻 IT</a>
+        <a href="{% url 'job_list' %}?remote=on" class="btn btn-sm btn-outline">🌍 Remote</a>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="reveal mt-10">
+    <div class="stats stats-vertical w-full bg-base-100 shadow-sm sm:stats-horizontal">
+        <div class="stat place-items-center">
+            <div class="stat-title">Open roles</div>
+            <div class="stat-value" data-count="{{ total_jobs }}">{{ total_jobs }}</div>
+        </div>
+        <div class="stat place-items-center">
+            <div class="stat-title">Companies</div>
+            <div class="stat-value" data-count="{{ total_companies }}">{{ total_companies }}</div>
+        </div>
+        <div class="stat place-items-center">
+            <div class="stat-title">Finance &amp; IT</div>
+            <div class="stat-value" data-count="{{ finance_count|add:it_count }}">{{ finance_count|add:it_count }}</div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="reveal mt-12 grid gap-4 md:grid-cols-2">
+    <a href="{% url 'job_list' %}?category=finance"
+       class="card bg-base-100 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+        <div class="card-body">
+            <div class="text-3xl">💼</div>
+            <h2 class="card-title">Finance</h2>
+            <p class="opacity-70">Accounting, risk, FP&amp;A, audit, banking, compliance and more.</p>
+            <p class="font-semibold text-emerald-600">{{ finance_count }} open roles →</p>
+        </div>
+    </a>
+    <a href="{% url 'job_list' %}?category=it"
+       class="card bg-base-100 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+        <div class="card-body">
+            <div class="text-3xl">💻</div>
+            <h2 class="card-title">IT</h2>
+            <p class="opacity-70">Software, data, cloud, security, DevOps and infrastructure.</p>
+            <p class="font-semibold text-violet-500">{{ it_count }} open roles →</p>
+        </div>
+    </a>
+</section>
+
+<!-- Latest jobs -->
+<section class="reveal mt-12">
+    <div class="mb-4 flex items-end justify-between">
+        <h2 class="text-2xl font-bold">Latest jobs</h2>
+        <a href="{% url 'job_list' %}" class="link link-hover">See all →</a>
+    </div>
+    <div class="grid gap-4 md:grid-cols-2">
+        {% for job in latest_jobs %}
+        {% include "jobs/_job_card.html" %}
+        {% empty %}
+        <p class="opacity-70">No jobs yet. Run <code>python manage.py fetch_jobs</code>.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- How it works -->
+<section class="reveal mt-12 grid gap-4 text-center md:grid-cols-3">
+    <div class="card bg-base-100 p-6 shadow-sm"><div class="text-3xl">🔍</div><h3 class="mt-2 font-semibold">Search</h3><p class="text-sm opacity-70">Filter by role, place, category and remote.</p></div>
+    <div class="card bg-base-100 p-6 shadow-sm"><div class="text-3xl">⚡</div><h3 class="mt-2 font-semibold">Compare</h3><p class="text-sm opacity-70">Results update instantly as you type.</p></div>
+    <div class="card bg-base-100 p-6 shadow-sm"><div class="text-3xl">🚀</div><h3 class="mt-2 font-semibold">Apply</h3><p class="text-sm opacity-70">Go straight to the employer's application page.</p></div>
+</section>
+
+{% endblock %}

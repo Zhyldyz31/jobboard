@@ -1,0 +1,25 @@
+<p class="mb-4 text-sm opacity-70">{{ page.paginator.count }} job{{ page.paginator.count|pluralize }} found</p>
+
+<div class="grid gap-4 md:grid-cols-2">
+    {% for job in page %}
+    {% include "jobs/_job_card.html" %}
+    {% empty %}
+    <div class="card bg-base-100 p-8 text-center shadow-sm md:col-span-2">
+        <p class="text-lg font-semibold">No jobs match your filters</p>
+        <p class="opacity-70">Try removing a filter or searching for something broader.</p>
+        <a href="{% url 'job_list' %}" class="btn btn-outline btn-sm mx-auto mt-4">Clear filters</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% if page.has_other_pages %}
+<div class="join mt-8 flex justify-center">
+    {% if page.has_previous %}
+    <a class="join-item btn" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page.previous_page_number }}">«</a>
+    {% endif %}
+    <span class="join-item btn btn-disabled">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}
+    <a class="join-item btn" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page.next_page_number }}">»</a>
+    {% endif %}
+</div>
+{% endif %}

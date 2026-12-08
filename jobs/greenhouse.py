@@ -19,6 +19,7 @@ def fetch_jobs(slug, with_content=False):
                 "remote": "remote" in location.lower(),
                 "url": item["absolute_url"],
                 "description": item.get("content", ""),
+                "posted_at": item.get("first_published") or item.get("updated_at")
             }
         )
     return jobs
